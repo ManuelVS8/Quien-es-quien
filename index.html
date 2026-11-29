@@ -60,7 +60,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
 .cast svg{width:100%;height:auto;display:block}
 .ledge{width:100%;max-width:660px;height:18px;margin-top:-14px;background:var(--paper);border:var(--line) solid var(--ink);border-radius:12px;box-shadow:0 6px 0 var(--ink);position:relative;z-index:2}
 .menu{display:flex;flex-direction:column;gap:clamp(10px,2vh,20px);min-width:0}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,16px)}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,1.4vw,16px)}
 .mode{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:clamp(6px,1.2vh,12px) 6px clamp(8px,1.4vh,12px);border-radius:var(--r-big);min-width:0}
 .mode .pic{width:100%;aspect-ratio:1.5;display:flex;align-items:center;justify-content:center;gap:3%;min-height:0}
 .mode .pic svg{height:86%;width:auto;max-width:44%}
@@ -69,7 +69,7 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
 .mode .pic .ghost{height:86%;aspect-ratio:200/232;border:4px dashed var(--ink);border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:clamp(20px,3vw,40px);background:#fff8}
 .mode .pic .qcard{height:86%;aspect-ratio:200/232;border:4px solid var(--ink);border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:clamp(22px,3.2vw,44px);background:var(--grape);color:#fff}
 .mode b{font-size:clamp(14px,1.6vw,22px);font-weight:700;line-height:1.1;text-align:center}
-.m1{background:#FFF0C7}.m2{background:#E2DBFF}.m3{background:#D8F5E3}.m4{background:#FFE0DC}.m5{background:#DDEBFF}.m6{background:#FFE9F3}
+.m1{background:#FFF0C7}.m2{background:#E2DBFF}.m3{background:#D8F5E3}.m4{background:#FFE9F3}
 .levels{display:flex;flex-direction:column;gap:8px;background:rgba(255,251,242,.9);border:var(--line) solid var(--ink);border-radius:var(--r-big);padding:10px}
 .levels p{margin:0 6px;font-weight:600;font-size:16px}
 .lv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -281,9 +281,7 @@ button.card:active{transform:translateY(3px);box-shadow:0 4px 0 var(--ink)}
         <button class="btn mode m1" data-mode="gemelo"><div class="pic" id="pic1"></div><b>Busca el gemelo</b></button>
         <button class="btn mode m2" data-mode="escucha"><div class="pic" id="pic2"></div><b>Escucha y busca</b></button>
         <button class="btn mode m3" data-mode="todos"><div class="pic" id="pic3"></div><b>Toca a todos</b></button>
-        <button class="btn mode m4" data-mode="falta"><div class="pic" id="pic4"></div><b>¿Quién falta?</b></button>
-        <button class="btn mode m5" data-mode="cambio"><div class="pic" id="pic5"></div><b>¿Quién ha cambiado?</b></button>
-        <button class="btn mode m6" data-mode="clasico"><div class="pic" id="pic6"></div><b>Adivina quién</b></button>
+        <button class="btn mode m4" data-mode="clasico"><div class="pic" id="pic4"></div><b>Adivina quién</b></button>
       </div>
       <div class="levels">
         <p>Edad</p>
@@ -906,11 +904,7 @@ function paintModePics(){
   $('#pic2').innerHTML=IC.oreja.replace('<svg ','<svg class="ear" ')+faceSVG(a);
   const g1=A(),g2=A();g1.glasses=g2.glasses='cuadradas';
   $('#pic3').innerHTML=faceSVG(g1)+faceSVG(g2)+`<span class="tick" style="position:static;width:30px;height:30px;flex:none">${IC.si}</span>`;
-  $('#pic4').innerHTML=faceSVG(A())+'<div class="ghost">?</div>';
-  const c1=A(),c2={...c1,hat:'gorro',hatColor:'rojo'};
-  if(c2.hairStyle==='pincho'||c2.hairStyle==='mono')c2.hairStyle='corto';
-  $('#pic5').innerHTML=faceSVG(c1)+'<span class="eq">'+IC.flecha.replace('<svg ','<svg style="height:1em;width:1em" ')+'</span>'+faceSVG(c2);
-  $('#pic6').innerHTML='<div class="qcard">?</div>'+IC.lupa.replace('<svg ','<svg class="ear" ');
+  $('#pic4').innerHTML='<div class="qcard">?</div>'+IC.lupa.replace('<svg ','<svg class="ear" ');
 }
 paintCast();paintModePics();
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{SFX.init();SFX.tap();startGame(b.dataset.mode)});
